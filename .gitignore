@@ -1,0 +1,14 @@
+node_modules
+dist
+build
+coverage
+.idea
+.DS_Store
+.env
+*.log
+*.tsbuildinfo
+.vscode
+CLAUDE.md
+.github
+/back/firebase-service-account.json
+/app/android/app/google-services.json

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Socket.IO + MySQL Demo</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 24px;
+        max-width: 900px;
+      }
+      fieldset {
+        margin-bottom: 16px;
+        padding: 12px;
+      }
+      input,
+      button {
+        padding: 8px;
+        margin: 4px 0;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .status {
+        background: #f2f2f2;
+        padding: 8px;
+        border-radius: 6px;
+        margin-bottom: 12px;
+      }
+      #log {
+        background: #111;
+        color: #f2f2f2;
+        padding: 10px;
+        border-radius: 6px;
+        min-height: 120px;
+        white-space: pre-wrap;
+      }
+      .small {
+        font-size: 12px;
+        color: #555;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Socket.IO + MySQL</h1>
+
+    <div class="status">
+      <div>Socket ID: <strong id="socketId">-</strong></div>
+      <div>Usuario ID: <strong id="userId">-</strong></div>
+    </div>
+
+    <fieldset>
+      <legend>Registro / Login</legend>
+      <div class="row">
+        <input
+          id="username"
+          type="text"
+          placeholder="Usuario"
+          value="adimer102@gmail.com"
+        />
+        <input
+          id="password"
+          type="password"
+          placeholder="Contraseña"
+          value="123456"
+        />
+      </div>
+      <div class="row">
+        <button id="registerBtn">Registrar</button>
+        <button id="loginBtn">Login</button>
+      </div>
+      <div class="small">
+        Al registrar o hacer login, el socket queda asociado al usuario.
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Enviar a un usuario (por userId)</legend>
+      <div class="row">
+        <input id="targetUserId" type="number" placeholder="User ID destino" />
+        <input id="userMessage" type="text" placeholder="Mensaje" />
+        <button id="sendUserBtn">Enviar</button>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Enviar a un socket (por socketId)</legend>
+      <div class="row">
+        <input id="targetSocketId" type="text" placeholder="Socket ID destino" />
+        <input id="socketMessage" type="text" placeholder="Mensaje" />
+        <button id="sendSocketBtn">Enviar</button>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Mensajes</legend>
+      <div id="log"></div>
+    </fieldset>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/client.js"></script>
+  </body>
+</html>
